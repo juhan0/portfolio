@@ -22,15 +22,17 @@ a:focus-visible{outline:2px solid #245d9d;outline-offset:4px}
 .nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
 .write{border:1px solid var(--line);padding:4px 11px;border-radius:7px}
 .skip{position:absolute;left:16px;top:-100px;background:var(--card);padding:8px;z-index:3}.skip:focus{top:8px}
-.category-panel{margin-top:24px;padding:18px 22px;background:#eaf3ff;border:1px solid var(--line);border-radius:14px}
+.archive-layout{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:start;gap:24px;margin-top:24px}
+.category-panel{padding:18px;background:#eaf3ff;border:1px solid var(--line);border-radius:14px}
 .category-panel[hidden]{display:none}
 .category-panel h2{margin:0 0 10px;font-size:1rem;color:var(--ink)}
-.archive-main{padding-top:28px}
+.archive-main{min-width:0}
+.category-panel[hidden]+.archive-main{grid-column:1/-1}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px}
 .section-head h1{font-size:1.2rem;margin:0}.count,.meta,.foot{color:var(--muted);font-size:.875rem}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.filters{display:flex;flex-direction:column;gap:8px}
 .entries [hidden]{display:none}
-.filters button{font:inherit;font-size:.875rem;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer}
+.filters button{font:inherit;font-size:.875rem;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 12px;text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
 .filters button:focus-visible{outline:2px solid #245d9d;outline-offset:3px}
 .empty{color:var(--muted)}
@@ -58,7 +60,7 @@ a:focus-visible{outline:2px solid #245d9d;outline-offset:4px}
 .prose hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 .post-nav{border-top:1px solid var(--line);padding-top:20px}
 .foot{border-top:1px solid var(--line);margin-top:60px}
-@media(max-width:700px){.wrap{width:calc(100% - 32px)}.nav{gap:12px}.entry{padding:18px}}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}.nav{gap:12px}.entry{padding:18px}.archive-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -80,6 +82,7 @@ a:focus-visible{outline:2px solid #245d9d;outline-offset:4px}
 <nav class="post-nav" aria-label="글 탐색"><a href="{{ '/' | relative_url }}#posts">← 글 목록으로</a></nav>
 </div>
 {% elsif page.kind == 'list' %}
+<div class="archive-layout">
 <section class="category-panel" id="category-panel" aria-labelledby="categories-title" hidden>
 <h2 id="categories-title">카테고리</h2>
 <div class="filters" id="post-filters" role="group" aria-labelledby="categories-title">
@@ -122,6 +125,7 @@ a:focus-visible{outline:2px solid #245d9d;outline-offset:4px}
 </ul>
 <p id="empty-category" class="empty"{% if site.posts.size > 0 %} hidden{% endif %}>아직 등록된 글이 없습니다.</p>
 </section>
+</div>
 <script>
 const filters = document.getElementById('post-filters');
 const buttons = [...filters.querySelectorAll('button')];
